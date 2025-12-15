@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import android.os.Parcelable
 import android.view.MenuItem
+import android.widget.ImageButton
 import android.widget.Toast
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.core.content.FileProvider
@@ -118,6 +119,23 @@ class FormularioActivity : AppCompatActivity(), NavigationView.OnNavigationItemS
                 startActivityForResult(it, REQUEST_NEW_PATIENT)
             }
         }
+
+        // Botón inicio: vuelve a MainActivity (útil en otras actividades)
+        findViewById<ImageButton>(R.id.btn_home).setOnClickListener {
+            val intent = Intent(this, MainActivity::class.java)
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            startActivity(intent)
+        }
+
+        // Botón análisis: abre la pantalla de análisis (por ejemplo AnalisisActivity)
+        findViewById<ImageButton>(R.id.btn_mas).setOnClickListener {
+            startActivity(Intent(this, MamitasAppActivity::class.java))
+        }
+
+        // Botón configuración: abre SettingsActivity
+        findViewById<ImageButton>(R.id.btn_ajustes).setOnClickListener {
+            startActivity(Intent(this, SettingsActivity::class.java))
+        }
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -128,12 +146,13 @@ class FormularioActivity : AppCompatActivity(), NavigationView.OnNavigationItemS
 
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
-            R.id.nav_inicio      -> startActivity(Intent(this, MainActivity::class.java))
-            R.id.nav_formulario  -> { /* ya estás */ }
-            R.id.nav_imagenes    -> startActivity(Intent(this, MamitasAppActivity::class.java))
+            R.id.nav_home     -> {startActivity(Intent(this, MainActivity::class.java))
+                finish()}
+            R.id.nav_pacientes  -> { /* ya estás */ }
+            R.id.nav_analisis    -> startActivity(Intent(this, MamitasAppActivity::class.java))
             R.id.nav_resultados  -> startActivity(Intent(this, ResultadosActivity::class.java))
-            R.id.nav_basededatos -> startActivity(Intent(this, BaseDeDatosActivity::class.java))
-            R.id.nav_descargar_manual -> mostrarManualPDF()
+            R.id.nav_database -> startActivity(Intent(this, BaseDeDatosActivity::class.java))
+            R.id.nav_help -> mostrarManualPDF()
         }
         drawerLayout.closeDrawer(GravityCompat.START)
         return true

@@ -1,158 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.drawerlayout.widget.DrawerLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/drawer_layout"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
-
-    <!-- Contenido principal: Toolbar + FrameLayout con fondo y botones -->
-    <LinearLayout
-        android:orientation="vertical"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
-
-        <!-- Toolbar (sin cambios) -->
-        <com.google.android.material.appbar.MaterialToolbar
-            android:id="@+id/toolbar"
-            android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            android:background="#CF56ABEC"
-            app:navigationIcon="@drawable/ic_menu"
-            app:title="ThermoMater AI"
-            app:titleCentered="true"
-            app:titleTextAppearance="@style/Toolbar.Title"
-            app:menu="@menu/toolbar_menu"/>
-
-        <!-- Área de contenido debajo del Toolbar -->
-        <FrameLayout
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1">
-
-            <!-- Imagen de fondo (sin cambios) -->
-            <ImageView
-                android:id="@+id/bg_image"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:src="@drawable/captura_1"
-                android:scaleType="centerCrop"
-                android:alpha="0.6"/>
-
-            <!-- ConstraintLayout con Flow para grid 2x2 -->
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent">
-
-                <!-- Helper Flow: organiza 4 iconos en 2 columnas x 2 filas -->
-                <androidx.constraintlayout.helper.widget.Flow
-                    android:id="@+id/flow_icons"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    app:constraint_referenced_ids="icon_form,icon_images,icon_results,icon_db"
-                    app:flow_horizontalAlign="center"
-                    app:flow_horizontalGap="32dp"
-                    app:flow_maxElementsWrap="2"
-                    app:flow_verticalAlign="center"
-                    app:flow_verticalGap="24dp"
-                    app:flow_wrapMode="chain"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <!-- Iconos -->
-                <ImageView
-                    android:id="@+id/icon_form"
-                    android:layout_width="120dp"
-                    android:layout_height="120dp"
-                    android:src="@drawable/ic_patient"
-                    />
-
-                <ImageView
-                    android:id="@+id/icon_images"
-                    android:layout_width="120dp"
-                    android:layout_height="120dp"
-                    android:src="@drawable/ic_image_search"
-                    />
-
-                <ImageView
-                    android:id="@+id/icon_results"
-                    android:layout_width="150dp"
-                    android:layout_height="150dp"
-                    android:src="@drawable/ic_bar_chart"
-                    />
-
-                <ImageView
-                    android:id="@+id/icon_db"
-                    android:layout_width="150dp"
-                    android:layout_height="150dp"
-                    android:src="@drawable/ic_card_travel"
-                    />
-
-                <!-- Barrier para separar iconos de botones (con width/height) -->
-                <androidx.constraintlayout.widget.Barrier
-                    android:id="@+id/barrier_buttons"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    app:barrierDirection="bottom"
-                    app:constraint_referenced_ids="icon_form,icon_images,icon_results,icon_db"/>
-
-                <!-- Botones, cada uno centrado bajo su icono -->
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn_form"
-                    style="@style/Widget.MaterialComponents.Button"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Pacientes"
-                    app:layout_constraintTop_toBottomOf="@id/icon_form"
-                    app:layout_constraintStart_toStartOf="@id/icon_form"
-                    app:layout_constraintEnd_toEndOf="@id/icon_form"/>
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn_images"
-                    style="@style/Widget.MaterialComponents.Button"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Análisis"
-                    app:layout_constraintTop_toBottomOf="@id/icon_images"
-                    app:layout_constraintStart_toStartOf="@id/icon_images"
-                    app:layout_constraintEnd_toEndOf="@id/icon_images"/>
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn_results"
-                    style="@style/Widget.MaterialComponents.Button"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Resultados"
-                    app:layout_constraintTop_toBottomOf="@id/icon_results"
-                    app:layout_constraintStart_toStartOf="@id/icon_results"
-                    app:layout_constraintEnd_toEndOf="@id/icon_results"/>
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn_db"
-                    style="@style/Widget.MaterialComponents.Button"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Base de Datos"
-                    app:layout_constraintTop_toBottomOf="@id/icon_db"
-                    app:layout_constraintStart_toStartOf="@id/icon_db"
-                    app:layout_constraintEnd_toEndOf="@id/icon_db"/>
-
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/drawer_layout" android:layout_width="match_parent" android:layout_height="match_parent" android:fitsSystemWindows="true">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@android:color/white">
+        <!--  Toolbar remains unchanged  -->
+        <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" android:background="@color/card_purple" app:navigationIcon="@drawable/ic_menu" app:title="ThermoMater AI" app:titleCentered="true" app:titleTextAppearance="@style/Toolbar.Title" app:menu="@menu/toolbar_menu"/>
+        <!--  Content area: FrameLayout with a background image layer and
+                     the existing grid of cards.  Weight makes it fill available
+                     space above the bottom bar.  -->
+        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <!--  Background image that covers the content area.  Replace
+                             @drawable/bg_main with your actual image resource.  -->
+            <ImageView android:id="@+id/content_background" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:src="@drawable/bg_main_2"/>
+            <!--  Foreground ConstraintLayout containing the Flow and cards  -->
+            <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent">
+                <!--  Flow that references the four cards  -->
+                <androidx.constraintlayout.helper.widget.Flow android:id="@+id/flow_cards" android:layout_width="0dp" android:layout_height="0dp" app:constraint_referenced_ids="card_form,card_images,card_results,card_db" app:flow_horizontalAlign="center" app:flow_verticalAlign="center" app:flow_horizontalGap="32dp" app:flow_verticalGap="24dp" app:flow_maxElementsWrap="2" app:flow_wrapMode="chain" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintBottom_toBottomOf="parent"/>
+                <!--  Card 1: Pacientes  -->
+                <com.google.android.material.card.MaterialCardView android:id="@+id/card_form" android:layout_width="0dp" android:layout_height="wrap_content" app:cardBackgroundColor="@color/card_purple" app:cardElevation="4dp" app:cardCornerRadius="12dp" android:clickable="true" android:focusable="true">
+                    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:padding="16dp">
+                        <ImageView android:id="@+id/icon_form" android:layout_width="48dp" android:layout_height="48dp" android:layout_gravity="center_horizontal" android:src="@drawable/ic_patient"/>
+                        <com.google.android.material.button.MaterialButton android:id="@+id/btn_form" style="@style/Widget.MaterialComponents.Button" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Pacientes" android:backgroundTint="@android:color/white" android:textColor="@color/card_purple"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <!--  Card 2: Análisis  -->
+                <com.google.android.material.card.MaterialCardView android:id="@+id/card_images" android:layout_width="0dp" android:layout_height="wrap_content" app:cardBackgroundColor="@color/card_orange" app:cardElevation="4dp" app:cardCornerRadius="12dp" android:clickable="true" android:focusable="true">
+                    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:padding="16dp">
+                        <ImageView android:id="@+id/icon_images" android:layout_width="48dp" android:layout_height="48dp" android:layout_gravity="center_horizontal" android:src="@drawable/ic_analysis"/>
+                        <com.google.android.material.button.MaterialButton android:id="@+id/btn_images" style="@style/Widget.MaterialComponents.Button" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Análisis" android:backgroundTint="@android:color/white" android:textColor="@color/card_orange"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <!--  Card 3: Resultados  -->
+                <com.google.android.material.card.MaterialCardView android:id="@+id/card_results" android:layout_width="0dp" android:layout_height="wrap_content" app:cardBackgroundColor="@color/card_blue" app:cardElevation="4dp" app:cardCornerRadius="12dp" android:clickable="true" android:focusable="true">
+                    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:padding="16dp">
+                        <ImageView android:id="@+id/icon_results" android:layout_width="48dp" android:layout_height="48dp" android:layout_gravity="center_horizontal" android:src="@drawable/ic_results"/>
+                        <com.google.android.material.button.MaterialButton android:id="@+id/btn_results" style="@style/Widget.MaterialComponents.Button" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Resultados" android:backgroundTint="@android:color/white" android:textColor="@color/card_blue"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <!--  Card 4: Base de datos  -->
+                <com.google.android.material.card.MaterialCardView android:id="@+id/card_db" android:layout_width="0dp" android:layout_height="wrap_content" app:cardBackgroundColor="@color/card_pink" app:cardElevation="4dp" app:cardCornerRadius="12dp" android:clickable="true" android:focusable="true">
+                    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:padding="16dp">
+                        <ImageView android:id="@+id/icon_db" android:layout_width="48dp" android:layout_height="48dp" android:layout_gravity="center_horizontal" android:src="@drawable/ic_dataset"/>
+                        <com.google.android.material.button.MaterialButton android:id="@+id/btn_db" style="@style/Widget.MaterialComponents.Button" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Base de datos" android:backgroundTint="@android:color/white" android:textColor="@color/card_pink"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
             </androidx.constraintlayout.widget.ConstraintLayout>
         </FrameLayout>
+        <!--  Bottom navigation bar  -->
+        <LinearLayout android:id="@+id/bottom_bar" android:layout_width="match_parent" android:layout_height="40dp" android:orientation="horizontal" android:gravity="center" android:background="@android:color/white" android:paddingHorizontal="32dp">
+            <!--  Home button  -->
+            <ImageButton android:id="@+id/btn_home" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@android:color/transparent" android:src="@drawable/ic_home" android:contentDescription="Inicio"/>
+            <!--  Language button  -->
+            <ImageButton android:id="@+id/btn_mas" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@android:color/transparent" android:src="@drawable/ic_mas" android:contentDescription="Entrar a analisis"/>
+            <!--  Manual download button  -->
+            <ImageButton android:id="@+id/btn_ajustes" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@android:color/transparent" android:src="@drawable/ic_ajustes" android:contentDescription="Ajustes"/>
+        </LinearLayout>
     </LinearLayout>
-
-    <!-- Navigation Drawer (sin cambios) -->
-    <com.google.android.material.navigation.NavigationView
-        android:id="@+id/nav_view"
-        android:layout_width="300dp"
-        android:layout_height="match_parent"
-        android:layout_gravity="start"
-        android:background="#CF56ABEC"
-        app:itemTextAppearance="@style/DrawerItemStyle"
-        app:itemIconTint="@android:color/white"
-        app:itemTextColor="@android:color/white"
-        app:menu="@menu/drawer_menu"/>
-
+    <!--  Navigation drawer remains unchanged  -->
+    <com.google.android.material.navigation.NavigationView android:id="@+id/nav_view" android:layout_width="280dp" android:layout_height="match_parent" android:layout_gravity="start" android:background="@color/card_purple" app:itemTextAppearance="@style/DrawerItemStyle" app:itemIconTint="@android:color/white" app:itemTextColor="@android:color/white" app:menu="@menu/drawer_menu"/>
 </androidx.drawerlayout.widget.DrawerLayout>

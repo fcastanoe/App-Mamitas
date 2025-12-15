@@ -89,6 +89,8 @@ dependencies {
     implementation("androidx.coordinatorlayout:coordinatorlayout")
     implementation("com.google.android.material:material")
     implementation("androidx.appcompat:appcompat")
+    implementation(libs.androidx.navigation.fragment.ktx)
+    implementation(libs.androidx.navigation.ui.ktx)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -100,4 +102,5 @@ dependencies {
     implementation("com.github.chrisbanes:PhotoView:2.3.0")
     implementation ("com.google.code.gson:gson:2.10.1")
     implementation ("com.github.PhilJay:MPAndroidChart:v3.1.0")
+    implementation("androidx.gridlayout:gridlayout:1.1.0")
 }

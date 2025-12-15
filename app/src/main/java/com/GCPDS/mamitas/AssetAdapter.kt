@@ -28,7 +28,7 @@ class AssetAdapter(
             // Icono según tipo
             ivIcon.setImageResource(
                 if (isDir) R.drawable.ic_folder
-                else R.drawable.ic_image_search
+                else R.drawable.ic_analysis
             )
             tvName.text = name
 

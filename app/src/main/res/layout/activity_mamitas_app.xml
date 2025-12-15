@@ -4,7 +4,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/drawer_layout"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
 
     <!-- CONTENIDO PRINCIPAL -->
     <LinearLayout
@@ -17,7 +18,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="#CF56ABEC"
+            android:background="@color/card_purple"
             app:title="Análisis de Dermatomas"
             app:titleCentered="true"
             app:navigationIcon="@drawable/ic_menu"
@@ -26,13 +27,14 @@
         <!-- FONDO SEMITRANSPARENTE -->
         <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="0dp"
+            android:layout_weight="1">
 
             <ImageView
                 android:id="@+id/bg_image"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:src="@drawable/captura_1"
+                android:src="@drawable/bg_main_2"
                 android:scaleType="centerCrop"
                 android:alpha="0.6"/>
 
@@ -130,6 +132,15 @@
                 </LinearLayout>
             </LinearLayout>
         </FrameLayout>
+
+        <LinearLayout android:id="@+id/bottom_bar" android:layout_width="match_parent" android:layout_height="40dp" android:orientation="horizontal" android:gravity="center" android:background="@android:color/white" android:paddingHorizontal="32dp">
+            <!--  Home button  -->
+            <ImageButton android:id="@+id/btn_home" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@android:color/transparent" android:src="@drawable/ic_home" android:contentDescription="Inicio"/>
+            <!--  Language button  -->
+            <ImageButton android:id="@+id/btn_mas" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@android:color/transparent" android:src="@drawable/ic_mas" android:contentDescription="Entrar a analisis"/>
+            <!--  Manual download button  -->
+            <ImageButton android:id="@+id/btn_ajustes" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@android:color/transparent" android:src="@drawable/ic_ajustes" android:contentDescription="Ajustes"/>
+        </LinearLayout>
     </LinearLayout>
 
     <!-- DRAWER LATERAL -->

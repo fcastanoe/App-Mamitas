@@ -29,6 +29,7 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.util.Log
 import android.view.MenuItem
+import android.widget.ImageButton
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.core.content.FileProvider
 import com.GCPDS.mamitas.databinding.ActivityMamitasAppBinding
@@ -251,6 +252,23 @@ class MamitasAppActivity: AppCompatActivity(),
 
         copyTessDataFiles(this)
 
+        // Botón inicio: vuelve a MainActivity (útil en otras actividades)
+        findViewById<ImageButton>(R.id.btn_home).setOnClickListener {
+            val intent = Intent(this, MainActivity::class.java)
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            startActivity(intent)
+        }
+
+        // Botón análisis: abre la pantalla de análisis (por ejemplo AnalisisActivity)
+        findViewById<ImageButton>(R.id.btn_mas).setOnClickListener {
+            startActivity(Intent(this, MamitasAppActivity::class.java))
+        }
+
+        // Botón configuración: abre SettingsActivity
+        findViewById<ImageButton>(R.id.btn_ajustes).setOnClickListener {
+            startActivity(Intent(this, SettingsActivity::class.java))
+        }
+
     }
 
     override fun onResume() {
@@ -360,15 +378,15 @@ class MamitasAppActivity: AppCompatActivity(),
 
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
-            R.id.nav_inicio       -> { // Lanzar MainActivity y cerrar la actual para evitar back-stack redundante
+            R.id.nav_home      -> { // Lanzar MainActivity y cerrar la actual para evitar back-stack redundante
                 startActivity(Intent(this, MainActivity::class.java))
                 finish()
             }
-            R.id.nav_formulario   -> startActivity(Intent(this, FormularioActivity::class.java))
-            R.id.nav_imagenes     -> { /* Ya estás aquí */ }
+            R.id.nav_pacientes   -> startActivity(Intent(this, FormularioActivity::class.java))
+            R.id.nav_analisis    -> { /* Ya estás aquí */ }
             R.id.nav_resultados   -> startActivity(Intent(this, ResultadosActivity::class.java))
-            R.id.nav_basededatos  -> startActivity(Intent(this, BaseDeDatosActivity::class.java))
-            R.id.nav_descargar_manual -> mostrarManualPDF()
+            R.id.nav_database -> startActivity(Intent(this, BaseDeDatosActivity::class.java))
+            R.id.nav_help-> mostrarManualPDF()
         }
         binding.drawerLayout.closeDrawers()
         return true
@@ -527,6 +545,7 @@ class MamitasAppActivity: AppCompatActivity(),
                     binding.btnModifyManual.visibility = View.VISIBLE
                 }
                 else -> {
+                    binding.tvMessage.visibility = View.VISIBLE
                     binding.tvMessage.visibility = View.VISIBLE
                     binding.btnStart.visibility = View.VISIBLE
                     binding.btnModifyManual.visibility = View.VISIBLE

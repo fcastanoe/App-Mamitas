@@ -1,34 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <item
-        android:id="@+id/nav_inicio"
-        android:icon="@drawable/ic_restart_alt"
-        android:title="Inicio" />
-
-    <item
-        android:id="@+id/nav_formulario"
-        android:icon="@drawable/ic_patient"
-        android:title="Pacientes" />
-
-    <item
-        android:id="@+id/nav_imagenes"
-        android:icon="@drawable/ic_image_search"
-        android:title="Análisis de Dermatomas" />
-
-    <item
-        android:id="@+id/nav_resultados"
-        android:icon="@drawable/ic_bar_chart"
-        android:title="Resultados" />
-
-    <item
-        android:id="@+id/nav_basededatos"
-        android:icon="@drawable/ic_card_travel"
-        android:title="Base de Datos" />
-
-    <item
-        android:id="@+id/nav_descargar_manual"
-        android:icon="@drawable/ic_download"
-        android:title="Descargar Manual" />
+    <item android:id="@+id/nav_home" android:icon="@drawable/ic_home" android:title="Inicio" />
+    <item android:id="@+id/nav_pacientes" android:icon="@drawable/ic_patient" android:title="Pacientes" />
+    <item android:id="@+id/nav_analisis" android:icon="@drawable/ic_analysis" android:title="Análisis" />
+    <item android:id="@+id/nav_resultados" android:icon="@drawable/ic_results" android:title="Resultados" />
+    <item android:id="@+id/nav_database" android:icon="@drawable/ic_dataset" android:title="Base de datos" />
+    <item android:id="@+id/nav_help" android:icon="@drawable/ic_info" android:title="Ayuda" />
 
 </menu>

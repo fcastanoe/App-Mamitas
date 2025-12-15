@@ -8,6 +8,7 @@ import android.view.MenuItem
 import android.view.View
 import android.widget.Button
 import android.widget.CheckBox
+import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.appcompat.app.ActionBarDrawerToggle
@@ -93,6 +94,23 @@ class ResultadosActivity : AppCompatActivity(),
                     }
                 }
                 .show()
+        }
+
+        // Botón inicio: vuelve a MainActivity (útil en otras actividades)
+        findViewById<ImageButton>(R.id.btn_home).setOnClickListener {
+            val intent = Intent(this, MainActivity::class.java)
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            startActivity(intent)
+        }
+
+        // Botón análisis: abre la pantalla de análisis (por ejemplo AnalisisActivity)
+        findViewById<ImageButton>(R.id.btn_mas).setOnClickListener {
+            startActivity(Intent(this, MamitasAppActivity::class.java))
+        }
+
+        // Botón configuración: abre SettingsActivity
+        findViewById<ImageButton>(R.id.btn_ajustes).setOnClickListener {
+            startActivity(Intent(this, SettingsActivity::class.java))
         }
     }
 
@@ -242,12 +260,12 @@ class ResultadosActivity : AppCompatActivity(),
 
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
-            R.id.nav_inicio      -> startActivity(Intent(this, MainActivity::class.java))
-            R.id.nav_formulario  -> startActivity(Intent(this, FormularioActivity::class.java))
-            R.id.nav_imagenes    -> startActivity(Intent(this, MamitasAppActivity::class.java))
-            R.id.nav_basededatos -> startActivity(Intent(this, BaseDeDatosActivity::class.java))
+            R.id.nav_home     -> startActivity(Intent(this, MainActivity::class.java))
+            R.id.nav_pacientes  -> startActivity(Intent(this, FormularioActivity::class.java))
+            R.id.nav_analisis   -> startActivity(Intent(this, MamitasAppActivity::class.java))
+            R.id.nav_database -> startActivity(Intent(this, BaseDeDatosActivity::class.java))
             R.id.nav_resultados  -> { /* ya estás */ }
-            R.id.nav_descargar_manual -> mostrarManualPDF()
+            R.id.nav_help -> mostrarManualPDF()
         }
         findViewById<androidx.drawerlayout.widget.DrawerLayout>(R.id.drawer_layout)
             .closeDrawers()
