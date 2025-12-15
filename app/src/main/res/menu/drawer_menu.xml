@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <item android:id="@+id/nav_home" android:icon="@drawable/ic_home" android:title="Inicio" />
-    <item android:id="@+id/nav_pacientes" android:icon="@drawable/ic_patient" android:title="Pacientes" />
-    <item android:id="@+id/nav_analisis" android:icon="@drawable/ic_analysis" android:title="Análisis" />
-    <item android:id="@+id/nav_resultados" android:icon="@drawable/ic_results" android:title="Resultados" />
-    <item android:id="@+id/nav_database" android:icon="@drawable/ic_dataset" android:title="Base de datos" />
-    <item android:id="@+id/nav_help" android:icon="@drawable/ic_info" android:title="Ayuda" />
+    <item android:id="@+id/nav_home" android:icon="@drawable/ic_home" android:title="@string/menu_start" />
+    <item android:id="@+id/nav_pacientes" android:icon="@drawable/ic_patient" android:title="@string/title_formulario" />
+    <item android:id="@+id/nav_analisis" android:icon="@drawable/ic_analysis" android:title="@string/menu_analysis" />
+    <item android:id="@+id/nav_resultados" android:icon="@drawable/ic_results" android:title="@string/title_results" />
+    <item android:id="@+id/nav_database" android:icon="@drawable/ic_dataset" android:title="@string/title_database" />
+    <item android:id="@+id/nav_help" android:icon="@drawable/ic_help" android:title="@string/menu_help" />
 
 </menu>

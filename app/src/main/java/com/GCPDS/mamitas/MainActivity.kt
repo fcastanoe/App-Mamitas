@@ -13,6 +13,7 @@ import android.widget.ImageButton
 import androidx.core.content.FileProvider
 import java.io.File
 import java.io.FileOutputStream
+import android.content.Context
 
 class MainActivity : AppCompatActivity(),
     NavigationView.OnNavigationItemSelectedListener {
@@ -23,6 +24,9 @@ class MainActivity : AppCompatActivity(),
     // Toggle para el DrawerLayout ↔ hamburguesa
     private lateinit var toggle: ActionBarDrawerToggle
 
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleHelper.onAttach(newBase))
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Inflar el layout con ViewBinding

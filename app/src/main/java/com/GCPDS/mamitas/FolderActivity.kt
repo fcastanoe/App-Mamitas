@@ -1,5 +1,6 @@
 package com.GCPDS.mamitas
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -32,6 +33,7 @@ class SimpleStringAdapter(
         return VH(view)
     }
 
+
     override fun onBindViewHolder(holder: VH, position: Int) {
         holder.bind(items[position])
     }
@@ -42,6 +44,10 @@ class SimpleStringAdapter(
 class FolderActivity : AppCompatActivity() {
 
     private lateinit var patient: Patient
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleHelper.onAttach(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -55,14 +61,20 @@ class FolderActivity : AppCompatActivity() {
             if (item.itemId == R.id.action_details) {
                 // Muestra detalles idénticos al dialog de FormularioActivity
                 AlertDialog.Builder(this, R.style.AlertDialogCustom)
-                    .setTitle("Detalles de paciente")
-                    .setMessage("Nombre: ${patient.first} ${patient.last}\n" +
-                                "Edad: ${patient.age}\n" +
-                                "Peso: ${patient.weight} Kg\n" +
-                                "Estatura: ${patient.height} cm"
+                    .setTitle(getString(R.string.patient_details_title))
+                    .setMessage(
+                        getString(
+                            R.string.patient_details,
+                            patient.first,
+                            patient.last,
+                            patient.age,
+                            patient.weight,
+                            patient.height
+                        )
                     )
-                    .setPositiveButton("OK", null)
+                    .setPositiveButton(android.R.string.ok, null)
                     .show()
+
                 true
             } else false
         }

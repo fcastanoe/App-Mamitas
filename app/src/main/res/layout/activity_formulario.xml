@@ -19,7 +19,7 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:background="@color/card_purple"
-            app:title="Pacientes"
+            app:title="@string/title_formulario"
             app:titleCentered="true"
             app:navigationIcon="@drawable/ic_menu"
             app:menu="@menu/toolbar_menu"/>
@@ -52,7 +52,7 @@
                     android:id="@+id/btnCreate"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Crear paciente"
+                    android:text="@string/btn_create_patient"
                     android:layout_gravity="center_horizontal"
                     android:layout_marginTop="24dp"/>
 

@@ -6,8 +6,14 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import android.content.Context
 
 class NewPatientActivity : AppCompatActivity() {
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleHelper.onAttach(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_new_patient)
@@ -33,7 +39,7 @@ class NewPatientActivity : AppCompatActivity() {
             val first = etF.text.toString().trim()
             val last  = etL.text.toString().trim()
             if (first.isEmpty() || last.isEmpty()) {
-                Toast.makeText(this, "Nombre y apellido obligatorios", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.name_required), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
             val patient = Patient(

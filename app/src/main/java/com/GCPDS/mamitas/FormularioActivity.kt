@@ -21,6 +21,7 @@ import com.google.android.material.navigation.NavigationView
 import kotlinx.parcelize.Parcelize
 import java.io.File
 import java.io.FileOutputStream
+import android.content.Context
 
 class FormularioActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener {
 
@@ -32,6 +33,10 @@ class FormularioActivity : AppCompatActivity(), NavigationView.OnNavigationItemS
     private lateinit var toggle: ActionBarDrawerToggle
     private lateinit var drawerLayout: DrawerLayout
     private lateinit var navView: NavigationView
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleHelper.onAttach(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -82,13 +87,15 @@ class FormularioActivity : AppCompatActivity(), NavigationView.OnNavigationItemS
             onOptionsClick = { patient ->
                 // Muestra diálogo con Info, Modificar y Eliminar
                 AlertDialog.Builder(this, R.style.AlertDialogCustom)
-                    .setTitle("Paciente: ${patient.first} ${patient.last}")
-                    .setMessage("Edad: ${patient.age}\n" +
-                                "Peso: ${patient.weight} Kg\n" +
-                                "Estatura: ${patient.height} cm"
-                    )
-                    .setPositiveButton("OK", null)
-                    .setNeutralButton("Edit") { _, _ ->
+                    .setTitle(getString(R.string.patient_options_title, patient.first, patient.last))
+                    .setMessage(getString(
+                        R.string.patient_options_message,
+                        patient.age,
+                        patient.weight,
+                        patient.height
+                    ))
+                    .setPositiveButton(android.R.string.ok, null)
+                    .setNeutralButton(R.string.edit) { _, _ ->
                         // Cuando pulso Edit, envío también el nombre de carpeta original
                         val originalFolder = "${patient.first}_${patient.last}"
                         val intent = Intent(this, NewPatientActivity::class.java).apply {
@@ -97,7 +104,7 @@ class FormularioActivity : AppCompatActivity(), NavigationView.OnNavigationItemS
                         }
                             startActivityForResult(intent, REQUEST_EDIT_PATIENT)
                     }
-                        .setNegativeButton("Delete") { _, _ ->
+                        .setNegativeButton(R.string.delete) { _, _ ->
                             // Borrar carpeta y prefs
                             val fname = "${patient.first}_${patient.last}"
                             File(filesDir, fname).deleteRecursively()
@@ -260,14 +267,14 @@ class FormularioActivity : AppCompatActivity(), NavigationView.OnNavigationItemS
             setDataAndType(uri, "application/pdf")
             flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_CLEAR_TOP
         }
-        val chooser = Intent.createChooser(viewIntent, "Abrir Manual PDF")
+        val chooser = Intent.createChooser(viewIntent, getString(R.string.open_pdf_manual))
 
         // 4. Lanzar con manejo de excepción
         try {
             startActivity(chooser)
         } catch (e: ActivityNotFoundException) {
             Toast.makeText(this,
-                "No se encontró ninguna app para abrir PDF. Instala un lector de PDF.",
+                getString(R.string.no_pdf_app_found),
                 Toast.LENGTH_LONG
             ).show()
         }

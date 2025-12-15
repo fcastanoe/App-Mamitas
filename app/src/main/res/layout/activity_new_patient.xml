@@ -19,7 +19,7 @@
             android:layout_height="wrap_content"
             android:minHeight="48dp"
             android:padding="12dp"
-            android:hint="Nombres"
+            android:hint="@string/hint_first_name"
             android:layout_marginTop="8dp"/>
 
         <!-- Apellidos -->
@@ -29,7 +29,7 @@
             android:layout_height="wrap_content"
             android:minHeight="48dp"
             android:padding="12dp"
-            android:hint="Apellidos"
+            android:hint="@string/hint_last_name"
             android:layout_marginTop="8dp"/>
 
         <!-- Edad -->
@@ -39,7 +39,7 @@
             android:layout_height="wrap_content"
             android:minHeight="48dp"
             android:padding="12dp"
-            android:hint="Edad"
+            android:hint="@string/hint_age"
             android:inputType="number"
             android:layout_marginTop="8dp"/>
 
@@ -50,7 +50,7 @@
             android:layout_height="wrap_content"
             android:minHeight="48dp"
             android:padding="12dp"
-            android:hint="Peso (kg)"
+            android:hint="@string/hint_weight"
             android:inputType="numberDecimal"
             android:layout_marginTop="8dp"/>
 
@@ -61,7 +61,7 @@
             android:layout_height="wrap_content"
             android:minHeight="48dp"
             android:padding="12dp"
-            android:hint="Estatura (cm)"
+            android:hint="@string/hint_height"
             android:inputType="numberDecimal"
             android:layout_marginTop="8dp"/>
 
@@ -70,7 +70,7 @@
             android:id="@+id/btnConfirm"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Confirmar"
+            android:text="@string/btn_confirm"
             android:layout_marginTop="16dp"
             android:minHeight="48dp"
             android:padding="12dp"/>

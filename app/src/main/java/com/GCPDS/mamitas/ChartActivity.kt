@@ -12,6 +12,7 @@ import com.github.mikephil.charting.data.LineData
 import com.github.mikephil.charting.data.LineDataSet
 import com.github.mikephil.charting.formatter.IndexAxisValueFormatter
 import org.json.JSONObject
+import android.content.Context
 
 
 class ChartActivity : AppCompatActivity() {
@@ -24,6 +25,10 @@ class ChartActivity : AppCompatActivity() {
             Color.parseColor("#46f0f0"), Color.parseColor("#f032e6"), Color.parseColor("#bcf60c"),
             Color.parseColor("#fabebe")
         )
+    }
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleHelper.onAttach(newBase))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

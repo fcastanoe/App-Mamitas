@@ -3,7 +3,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/settings_toolbar"
@@ -11,7 +12,7 @@
         android:layout_height="?attr/actionBarSize"
         android:background="@color/card_purple"
         app:navigationIcon="@drawable/ic_arrow_back"
-        app:title="Configuración"
+        app:title="@string/title_settings"
         app:titleTextAppearance="@style/Toolbar.Title" />
 
     <LinearLayout
@@ -24,13 +25,13 @@
             android:id="@+id/btn_change_language"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Cambiar idioma" />
+            android:text="@string/btn_change_language" />
 
         <Button
             android:id="@+id/btn_clear_data"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Borrar datos"
+            android:text="@string/btn_clear_data"
             android:layout_marginTop="16dp" />
 
     </LinearLayout>

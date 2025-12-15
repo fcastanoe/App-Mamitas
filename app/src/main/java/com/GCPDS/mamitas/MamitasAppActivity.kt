@@ -499,14 +499,14 @@ class MamitasAppActivity: AppCompatActivity(),
             setDataAndType(uri, "application/pdf")
             flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_CLEAR_TOP
         }
-        val chooser = Intent.createChooser(viewIntent, "Abrir Manual PDF")
+        val chooser = Intent.createChooser(viewIntent, getString(R.string.open_pdf_manual))
 
         // 4. Lanzar con manejo de excepción
         try {
             startActivity(chooser)
         } catch (e: ActivityNotFoundException) {
             Toast.makeText(this,
-                "No se encontró ninguna app para abrir PDF. Instala un lector de PDF.",
+                getString(R.string.no_pdf_app_found),
                 Toast.LENGTH_LONG
             ).show()
         }
@@ -549,11 +549,11 @@ class MamitasAppActivity: AppCompatActivity(),
                     binding.tvMessage.visibility = View.VISIBLE
                     binding.btnStart.visibility = View.VISIBLE
                     binding.btnModifyManual.visibility = View.VISIBLE
-                    binding.tvMessage.text = buildString {
-                        if (min < 15f) append("Mín <15°C. ")
-                        if (max > 40f) append("Máx >40°C. ")
-                        append("¿Es correcto? Pulsa Start o Modificar.")
-                    }
+                    val msgBuilder = StringBuilder()
+                    if (min < 15f) msgBuilder.append(getString(R.string.msg_min_low))
+                    if (max > 40f) msgBuilder.append(getString(R.string.msg_max_high))
+                    msgBuilder.append(getString(R.string.msg_confirm_temps))
+                    binding.tvMessage.text = msgBuilder.toString()
                 }
             }
         } catch (e: Exception) {

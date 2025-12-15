@@ -1,6 +1,7 @@
 package com.GCPDS.mamitas
 
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
@@ -15,6 +16,10 @@ class ResultActivity : AppCompatActivity() {
     private lateinit var etMaxTemp: EditText
     private lateinit var etMinTemp: EditText
     private lateinit var btnConfirm: Button
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleHelper.onAttach(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

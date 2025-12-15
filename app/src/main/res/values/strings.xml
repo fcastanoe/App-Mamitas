@@ -1,13 +1,79 @@
 <resources>
+    <string name="change_language_title">Change language</string>
+    <string name="spanish">Español</string>
+    <string name="english">Ingles</string>
+
+    <string name="confirm_change_language_title">Confirmar cambio de idioma</string>
+    <string name="confirm_change_language_message">¿Desea cambiar el idioma a %1$s?</string>
+
+    <!-- Títulos -->
+    <string name="title_formulario">Pacientes</string>
+    <string name="title_analysis">Análisis de Dermatomas</string>
+    <string name="title_database">Base de Datos</string>
+    <string name="title_results">Resultados</string>
+    <string name="title_settings">Configuración</string>
+    <string name="title_folder">Carpeta</string>
+
+    <!-- Botones -->
+    <string name="btn_form">Pacientes</string>
+    <string name="btn_images">Análisis</string>
+    <string name="btn_results">Resultados</string>
+    <string name="btn_db">Base de datos</string>
+    <string name="btn_create_patient">Crear paciente</string>
+    <string name="btn_select_image">Seleccionar Imagen</string>
+    <string name="btn_modify_manual">Modificar manualmente</string>
+    <string name="btn_start">Start</string>
+    <string name="btn_select_patient">Seleccionar paciente</string>
+    <string name="btn_save">Guardar</string>
+    <string name="btn_reset">Nueva imagen</string>
+    <string name="btn_clear_data">Borrar datos</string>
+    <string name="btn_change_language">Cambiar idioma</string>
+    <string name="btn_confirm">Confirmar</string>
+
+    <!-- Hints y etiquetas -->
+    <string name="hint_first_name">Nombres</string>
+    <string name="hint_last_name">Apellidos</string>
+    <string name="hint_age">Edad</string>
+    <string name="hint_weight">Peso (kg)</string>
+    <string name="hint_height">Estatura (cm)</string>
+    <string name="hint_max_temperature">Temperatura máxima</string>
+    <string name="hint_min_temperature">Temperatura mínima</string>
+    <string name="x_axis_time">Tiempo</string>
+
+    <string name="menu_start">Inicio</string>
+    <string name="menu_help">Ayuda</string>
+    <string name="menu_analysis">Análisis</string>
+
+    <string name="title_temperatures">Temperaturas</string>
+    <string name="title_select_patient">Selecciona paciente</string>
+    <string name="cancel">Cancelar</string>
+    <string name="open_pdf_manual">Abrir Manual PDF</string>
+    <string name="no_pdf_app_found">No se encontró ninguna app para abrir PDF. Instala un lector de PDF.</string>
+    <string name="create_new_patient">Crear nuevo paciente</string>
+    <string name="save_success">Guardado correctamente en %1$s/%2$s</string>
+    <string name="name_required">Nombre y apellido obligatorios</string>
+
+    <string name="msg_min_low">Mín &lt;15°C. </string>
+    <string name="msg_max_high">Máx &gt;40°C. </string>
+    <string name="msg_confirm_temps">¿Es correcto? Pulsa Start o Modificar.</string>
+
+    <string name="patient_details_title">Detalles de paciente</string>
+    <string name="patient_details">Nombre: %1$s %2$s\nEdad: %3$d\nPeso: %4$.2f kg\nEstatura: %5$.2f cm</string>
+    <string name="patient_options_title">Paciente: %1$s %2$s</string>
+    <string name="patient_options_message">Edad: %1$d\nPeso: %2$.2f kg\nEstatura: %3$.2f cm</string>
+    <string name="edit">Modificar</string>
+    <string name="delete">Eliminar</string>
+
+
     <string name="app_name">ThermoMater AI</string>
     <string name="navigation_drawer_open">Abrir menú de navegación</string>
     <string name="navigation_drawer_close">Cerrar menú de navegación</string>
     <string name="desc_scroll_plots">Carrusel de resultados de dermatomas</string>
     <!-- Strings used for fragments for navigation -->
-    <string name="first_fragment_label">First Fragment</string>
-    <string name="second_fragment_label">Second Fragment</string>
-    <string name="next">Next</string>
-    <string name="previous">Previous</string>
+    <string name="first_fragment_label">Primer Fragmento</string>
+    <string name="second_fragment_label">Segundo Fragmento</string>
+    <string name="next">Siguiente</string>
+    <string name="previous">Anterior</string>
 
     <string name="lorem_ipsum">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam in scelerisque sem. Mauris

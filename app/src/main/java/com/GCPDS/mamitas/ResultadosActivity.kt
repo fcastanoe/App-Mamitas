@@ -37,12 +37,17 @@ import com.github.mikephil.charting.formatter.IndexAxisValueFormatter
 import org.json.JSONObject
 import java.io.File
 import java.io.FileOutputStream
+import android.content.Context
 
 class ResultadosActivity : AppCompatActivity(),
     NavigationView.OnNavigationItemSelectedListener {
 
     private lateinit var toggle: ActionBarDrawerToggle
     private val prefs by lazy { getSharedPreferences("app_prefs", MODE_PRIVATE) }
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleHelper.onAttach(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -79,13 +84,13 @@ class ResultadosActivity : AppCompatActivity(),
 
         btnSelect.setOnClickListener {
             val patientDirs = prefs.getStringSet("patients", emptySet())!!
-                .toMutableList().apply { add("Cancelar") }
+                .toMutableList().apply { add(getString(R.string.cancel)) }
 
             AlertDialog.Builder(this, R.style.AlertDialogCustom)
-                .setTitle("Selecciona paciente")
+                .setTitle(R.string.title_select_patient)
                 .setItems(patientDirs.toTypedArray()) { dialog, which ->
                     val choice = patientDirs[which]
-                    if (choice != "Cancelar") {
+                    if (choice != getString(R.string.cancel)) {
                         dialog.dismiss()
                         // 1) anim GIF
                         generarYMostrarGif(choice, ivGif)
@@ -290,14 +295,14 @@ class ResultadosActivity : AppCompatActivity(),
             setDataAndType(uri, "application/pdf")
             flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_CLEAR_TOP
         }
-        val chooser = Intent.createChooser(viewIntent, "Abrir Manual PDF")
+        val chooser = Intent.createChooser(viewIntent, getString(R.string.open_pdf_manual))
 
         // 4. Lanzar con manejo de excepción
         try {
             startActivity(chooser)
         } catch (e: ActivityNotFoundException) {
             Toast.makeText(this,
-                "No se encontró ninguna app para abrir PDF. Instala un lector de PDF.",
+                getString(R.string.no_pdf_app_found),
                 Toast.LENGTH_LONG
             ).show()
         }

@@ -19,7 +19,7 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:background="@color/card_purple"
-            app:title="Análisis de Dermatomas"
+            app:title="@string/title_analysis"
             app:titleCentered="true"
             app:navigationIcon="@drawable/ic_menu"
             app:menu="@menu/toolbar_menu"/>
@@ -50,7 +50,7 @@
                     android:id="@+id/btnSelectImage"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Seleccionar Imagen"
+                    android:text="@string/btn_select_image"
                     android:layout_gravity="center_horizontal"/>
 
                 <!-- 2) PhotoView (zoomable) ocupa la mitad de la pantalla -->
@@ -109,7 +109,7 @@
                         android:id="@+id/btnModifyManual"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Modificar manualmente"
+                        android:text="@string/btn_modify_manual"
                         android:visibility="gone"
                         android:layout_marginTop="8dp"/>
 
@@ -117,7 +117,7 @@
                         android:id="@+id/btnStart"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Start"
+                        android:text="@string/btn_start"
                         android:visibility="gone"
                         android:layout_marginTop="8dp"/>
 

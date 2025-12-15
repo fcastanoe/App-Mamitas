@@ -19,7 +19,7 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:background="@color/card_purple"
-            app:title="ThermoMater AI"
+            app:title="@string/app_name"
             app:titleCentered="true"
             app:navigationIcon="@drawable/ic_menu"
             app:menu="@menu/toolbar_menu"/>
@@ -73,7 +73,7 @@
                     android:id="@+id/btnSave"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Guardar"
+                    android:text="@string/btn_save"
                     android:layout_marginTop="8dp"/>
 
                 <!-- 4) Botón Nueva imagen -->
@@ -81,7 +81,7 @@
                     android:id="@+id/btnReset"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Nueva imagen"
+                    android:text="@string/btn_reset"
                     android:layout_marginTop="8dp"/>
 
             </LinearLayout>

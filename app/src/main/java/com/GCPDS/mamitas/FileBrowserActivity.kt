@@ -62,9 +62,9 @@ class FileBrowserActivity : AppCompatActivity() {
                                 .map { key -> "$key: ${"%.2f".format(obj.getDouble(key))} °C" }
                                 .toList()
                             AlertDialog.Builder(this, R.style.AlertDialogCustom)
-                                .setTitle("Temperaturas")
+                                .setTitle(R.string.title_temperatures)
                                 .setItems(entries.toTypedArray(), null)
-                                .setPositiveButton("OK", null)
+                                .setPositiveButton(android.R.string.ok, null)
                                 .show()
                         }
                         "png", "jpg" -> {

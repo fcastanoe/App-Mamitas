@@ -1,6 +1,7 @@
 package com.GCPDS.mamitas
 
 import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
@@ -35,6 +36,10 @@ class PlotActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
     private lateinit var toggle: ActionBarDrawerToggle
     private val prefs by lazy { getSharedPreferences("app_prefs", MODE_PRIVATE) }
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleHelper.onAttach(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -123,7 +128,7 @@ class PlotActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         // 1) Obtenemos carpetas de pacientes y añadimos al final la opción
         val patientDirs = prefs.getStringSet("patients", emptySet())!!
             .toMutableList()
-        patientDirs.add("Crear nuevo paciente")
+        patientDirs.add(getString(R.string.create_new_patient))
 
         // 2) Creamos un ArrayAdapter personalizado
         val adapter = object : ArrayAdapter<String>(
@@ -151,10 +156,10 @@ class PlotActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
         // 3) Usamos setAdapter en lugar de setItems
         AlertDialog.Builder(this, R.style.AlertDialogCustom)
-            .setTitle("Selecciona paciente")
+            .setTitle(R.string.title_select_patient)
             .setAdapter(adapter) { dialog, which ->
                 val choice = patientDirs[which]
-                if (choice == "Crear nuevo paciente") {
+                if (choice == getString(R.string.create_new_patient)) {
                     startActivityForResult(
                         Intent(this, NewPatientActivity::class.java),
                         REQUEST_NEW_PATIENT_SAVE
@@ -240,7 +245,11 @@ class PlotActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         }
 
         // 6) Feedback al usuario
-        Toast.makeText(this, "Guardado correctamente en $patientFolder/$tDirName", Toast.LENGTH_LONG).show()
+        Toast.makeText(
+            this,
+            getString(R.string.save_success, patientFolder, tDirName),
+            Toast.LENGTH_LONG
+        ).show()
     }
 
     companion object {
@@ -287,14 +296,14 @@ class PlotActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             setDataAndType(uri, "application/pdf")
             flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_CLEAR_TOP
         }
-        val chooser = Intent.createChooser(viewIntent, "Abrir Manual PDF")
+        val chooser = Intent.createChooser(viewIntent, getString(R.string.open_pdf_manual))
 
         // 4. Lanzar con manejo de excepción
         try {
             startActivity(chooser)
         } catch (e: ActivityNotFoundException) {
             Toast.makeText(this,
-                "No se encontró ninguna app para abrir PDF. Instala un lector de PDF.",
+                getString(R.string.no_pdf_app_found),
                 Toast.LENGTH_LONG
             ).show()
         }
