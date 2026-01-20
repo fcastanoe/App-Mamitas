@@ -17,13 +17,12 @@
 
         <!-- Toolbar -->
         <com.google.android.material.appbar.MaterialToolbar
-            android:id="@+id/toolbarResultados"
+            android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:background="@color/card_purple"
             app:title="@string/title_results"
             app:titleCentered="true"
-            app:navigationIcon="@drawable/ic_menu"
             app:menu="@menu/toolbar_menu"/>
 
         <!-- Fondo + contenido -->
@@ -94,24 +93,13 @@
         </FrameLayout>
 
         <LinearLayout android:id="@+id/bottom_bar" android:layout_width="match_parent" android:layout_height="40dp" android:orientation="horizontal" android:gravity="center" android:background="@android:color/white" android:paddingHorizontal="32dp">
+            <!--  Config button  -->
+            <ImageButton android:id="@+id/btn_ajustes" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@android:color/transparent" android:src="@drawable/ic_ajustes" android:contentDescription="Ajustes"/>
             <!--  Home button  -->
             <ImageButton android:id="@+id/btn_home" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@android:color/transparent" android:src="@drawable/ic_home" android:contentDescription="Inicio"/>
-            <!--  Language button  -->
-            <ImageButton android:id="@+id/btn_mas" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@android:color/transparent" android:src="@drawable/ic_mas" android:contentDescription="Entrar a analisis"/>
-            <!--  Manual download button  -->
-            <ImageButton android:id="@+id/btn_ajustes" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@android:color/transparent" android:src="@drawable/ic_ajustes" android:contentDescription="Ajustes"/>
+            <!--  Help button  -->
+            <ImageButton android:id="@+id/btn_help" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@android:color/transparent" android:src="@drawable/ic_help" android:contentDescription="Descargar manual de usuario"/>
         </LinearLayout>
     </LinearLayout>
 
-    <!-- DRAWER -->
-    <com.google.android.material.navigation.NavigationView
-        android:id="@+id/nav_view"
-        android:layout_width="300dp"
-        android:layout_height="match_parent"
-        android:layout_gravity="start"
-        android:background="#CF56ABEC"
-        app:itemTextAppearance="@style/DrawerItemStyle"
-        app:itemIconTint="@android:color/white"
-        app:itemTextColor="@android:color/white"
-        app:menu="@menu/drawer_menu"/>
 </androidx.drawerlayout.widget.DrawerLayout>

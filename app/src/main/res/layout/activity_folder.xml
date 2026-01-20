@@ -11,7 +11,7 @@
         android:id="@+id/toolbarFolder"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="#CF56ABEC"
+        android:background="@color/card_purple"
         android:title="@string/title_folder"
         app:menu="@menu/menu_folder"/>
 

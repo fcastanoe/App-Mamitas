@@ -23,16 +23,14 @@ import java.io.File
 import java.io.FileOutputStream
 import android.content.Context
 
-class FormularioActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener {
+class FormularioActivity : AppCompatActivity() {
 
     private lateinit var rvPatients: RecyclerView
     private val patients = mutableListOf<Patient>()
     private val prefs by lazy { getSharedPreferences("app_prefs", MODE_PRIVATE) }
     private val gson = com.google.gson.Gson()
-
-    private lateinit var toggle: ActionBarDrawerToggle
     private lateinit var drawerLayout: DrawerLayout
-    private lateinit var navView: NavigationView
+
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(LocaleHelper.onAttach(newBase))
@@ -44,22 +42,14 @@ class FormularioActivity : AppCompatActivity(), NavigationView.OnNavigationItemS
 
         drawerLayout = findViewById(R.id.drawer_layout)
         val toolbar = findViewById<MaterialToolbar>(R.id.toolbar)
-
         setSupportActionBar(toolbar)
+        // Asignamos un icono de flecha (usa el que tienes en drawable, por ejemplo ic_arrow_back)
+        toolbar.setNavigationIcon(R.drawable.ic_arrow_back)
+        // Cuando se pulse la flecha, se vuelve a la actividad anterior
+        toolbar.setNavigationOnClickListener {
+            finish()
+        }
 
-        toggle = ActionBarDrawerToggle(
-            this,
-            drawerLayout,
-            toolbar,
-            R.string.navigation_drawer_open,
-            R.string.navigation_drawer_close
-        )
-        drawerLayout.addDrawerListener(toggle)
-        toggle.syncState()
-
-
-        navView = findViewById(R.id.nav_view)
-        navView.setNavigationItemSelectedListener(this)
 
         // cargar pacientes guardados de prefs
         prefs.getStringSet("patients", emptySet())!!
@@ -134,9 +124,8 @@ class FormularioActivity : AppCompatActivity(), NavigationView.OnNavigationItemS
             startActivity(intent)
         }
 
-        // Botón análisis: abre la pantalla de análisis (por ejemplo AnalisisActivity)
-        findViewById<ImageButton>(R.id.btn_mas).setOnClickListener {
-            startActivity(Intent(this, MamitasAppActivity::class.java))
+        findViewById<ImageButton>(R.id.btn_help).setOnClickListener {
+            mostrarManualPDF()
         }
 
         // Botón configuración: abre SettingsActivity
@@ -145,25 +134,6 @@ class FormularioActivity : AppCompatActivity(), NavigationView.OnNavigationItemS
         }
     }
 
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        // Esto permite que el toggle (la “hamburguesa”) abra/cierre el drawer
-        if (toggle.onOptionsItemSelected(item)) return true
-        return super.onOptionsItemSelected(item)
-    }
-
-    override fun onNavigationItemSelected(item: MenuItem): Boolean {
-        when (item.itemId) {
-            R.id.nav_home     -> {startActivity(Intent(this, MainActivity::class.java))
-                finish()}
-            R.id.nav_pacientes  -> { /* ya estás */ }
-            R.id.nav_analisis    -> startActivity(Intent(this, MamitasAppActivity::class.java))
-            R.id.nav_resultados  -> startActivity(Intent(this, ResultadosActivity::class.java))
-            R.id.nav_database -> startActivity(Intent(this, BaseDeDatosActivity::class.java))
-            R.id.nav_help -> mostrarManualPDF()
-        }
-        drawerLayout.closeDrawer(GravityCompat.START)
-        return true
-    }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)

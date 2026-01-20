@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="8dp"
-    app:cardBackgroundColor="#2196F3"
+    app:cardBackgroundColor="@color/card_purple"
     app:cardCornerRadius="8dp"
     android:clickable="true"
     android:foreground="?attr/selectableItemBackground"

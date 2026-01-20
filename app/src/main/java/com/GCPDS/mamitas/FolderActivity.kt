@@ -12,6 +12,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.appbar.MaterialToolbar
 import java.io.File
 
 class SimpleStringAdapter(
@@ -52,11 +53,13 @@ class FolderActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_folder)
-
         // Toolbar
         val toolbar = findViewById<Toolbar>(R.id.toolbarFolder)
         toolbar.setNavigationIcon(R.drawable.ic_arrow_back)
         toolbar.setNavigationOnClickListener { finish() }
+        toolbar.setNavigationOnClickListener {
+            finish()
+        }
         toolbar.setOnMenuItemClickListener { item ->
             if (item.itemId == R.id.action_details) {
                 // Muestra detalles idénticos al dialog de FormularioActivity

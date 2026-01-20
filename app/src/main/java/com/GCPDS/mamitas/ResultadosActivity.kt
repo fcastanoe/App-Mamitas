@@ -38,9 +38,9 @@ import org.json.JSONObject
 import java.io.File
 import java.io.FileOutputStream
 import android.content.Context
+import com.google.android.material.appbar.MaterialToolbar
 
-class ResultadosActivity : AppCompatActivity(),
-    NavigationView.OnNavigationItemSelectedListener {
+class ResultadosActivity : AppCompatActivity() {
 
     private lateinit var toggle: ActionBarDrawerToggle
     private val prefs by lazy { getSharedPreferences("app_prefs", MODE_PRIVATE) }
@@ -63,18 +63,15 @@ class ResultadosActivity : AppCompatActivity(),
             v.setPadding(sys.left, sys.top, sys.right, sys.bottom)
             insets
         }
-
-        // Toolbar + drawer
-        val toolbar = findViewById<com.google.android.material.appbar.MaterialToolbar>(R.id.toolbarResultados)
+        val toolbar = findViewById<MaterialToolbar>(R.id.toolbar)
         setSupportActionBar(toolbar)
-        toggle = ActionBarDrawerToggle(
-            this, drawer, toolbar,
-            R.string.navigation_drawer_open, R.string.navigation_drawer_close
-        )
-        drawer.addDrawerListener(toggle)
-        toggle.syncState()
-        findViewById<com.google.android.material.navigation.NavigationView>(R.id.nav_view)
-            .setNavigationItemSelectedListener(this)
+        // Asignamos un icono de flecha (usa el que tienes en drawable, por ejemplo ic_arrow_back)
+        toolbar.setNavigationIcon(R.drawable.ic_arrow_back)
+        // Cuando se pulse la flecha, se vuelve a la actividad anterior
+        toolbar.setNavigationOnClickListener {
+            finish()
+        }
+
 
         // Vistas
         val btnSelect = findViewById<Button>(R.id.btnSelectPaciente)
@@ -108,9 +105,8 @@ class ResultadosActivity : AppCompatActivity(),
             startActivity(intent)
         }
 
-        // Botón análisis: abre la pantalla de análisis (por ejemplo AnalisisActivity)
-        findViewById<ImageButton>(R.id.btn_mas).setOnClickListener {
-            startActivity(Intent(this, MamitasAppActivity::class.java))
+        findViewById<ImageButton>(R.id.btn_help).setOnClickListener {
+            mostrarManualPDF()
         }
 
         // Botón configuración: abre SettingsActivity
@@ -258,23 +254,6 @@ class ResultadosActivity : AppCompatActivity(),
             legendCont.addView(cb)
         }
         (legendCont.parent as View).visibility = View.VISIBLE
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem) =
-        if (toggle.onOptionsItemSelected(item)) true else super.onOptionsItemSelected(item)
-
-    override fun onNavigationItemSelected(item: MenuItem): Boolean {
-        when (item.itemId) {
-            R.id.nav_home     -> startActivity(Intent(this, MainActivity::class.java))
-            R.id.nav_pacientes  -> startActivity(Intent(this, FormularioActivity::class.java))
-            R.id.nav_analisis   -> startActivity(Intent(this, MamitasAppActivity::class.java))
-            R.id.nav_database -> startActivity(Intent(this, BaseDeDatosActivity::class.java))
-            R.id.nav_resultados  -> { /* ya estás */ }
-            R.id.nav_help -> mostrarManualPDF()
-        }
-        findViewById<androidx.drawerlayout.widget.DrawerLayout>(R.id.drawer_layout)
-            .closeDrawers()
-        return true
     }
 
     private fun mostrarManualPDF() {

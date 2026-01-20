@@ -32,7 +32,7 @@ import android.widget.ImageButton
 import androidx.core.content.FileProvider
 import java.io.FileOutputStream
 
-class PlotActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener {
+class PlotActivity : AppCompatActivity() {
 
     private lateinit var toggle: ActionBarDrawerToggle
     private val prefs by lazy { getSharedPreferences("app_prefs", MODE_PRIVATE) }
@@ -48,16 +48,11 @@ class PlotActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         // 1) Toolbar + Drawer
         val toolbar = findViewById<MaterialToolbar>(R.id.toolbar)
         setSupportActionBar(toolbar)
-        val drawer = findViewById<DrawerLayout>(R.id.drawer_layout)
-        val navView = findViewById<NavigationView>(R.id.nav_view)
-        toggle = ActionBarDrawerToggle(
-            this, drawer, toolbar,
-            R.string.navigation_drawer_open,
-            R.string.navigation_drawer_close
-        )
-        drawer.addDrawerListener(toggle)
-        toggle.syncState()
-        navView.setNavigationItemSelectedListener(this)
+        toolbar.setNavigationIcon(R.drawable.ic_arrow_back)
+        toolbar.setNavigationOnClickListener {
+            finish()
+        }
+
 
         // 2) Carga de imagen y lista de temperaturas
         val ivDerm   = findViewById<ImageView>(R.id.imgDermContours)
@@ -108,9 +103,8 @@ class PlotActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             startActivity(intent)
         }
 
-        // Botón análisis: abre la pantalla de análisis (por ejemplo AnalisisActivity)
-        findViewById<ImageButton>(R.id.btn_mas).setOnClickListener {
-            startActivity(Intent(this, MamitasAppActivity::class.java))
+        findViewById<ImageButton>(R.id.btn_help).setOnClickListener {
+            mostrarManualPDF()
         }
 
         // Botón configuración: abre SettingsActivity
@@ -257,26 +251,6 @@ class PlotActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     }
 
 
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (toggle.onOptionsItemSelected(item)) return true
-        return super.onOptionsItemSelected(item)
-    }
-
-    override fun onNavigationItemSelected(item: MenuItem): Boolean {
-        when (item.itemId) {
-            R.id.nav_home      -> {
-                startActivity(Intent(this, MainActivity::class.java))
-                finish()
-            }
-            R.id.nav_pacientes  -> startActivity(Intent(this, FormularioActivity::class.java))
-            R.id.nav_analisis    -> { /* Ya estás aquí */ }
-            R.id.nav_resultados   -> startActivity(Intent(this, ResultadosActivity::class.java))
-            R.id.nav_database  -> startActivity(Intent(this, BaseDeDatosActivity::class.java))
-            R.id.nav_help -> mostrarManualPDF()
-        }
-        findViewById<DrawerLayout>(R.id.drawer_layout).closeDrawers()
-        return true
-    }
 
     private fun mostrarManualPDF() {
         // 1. Copiar el PDF de res/raw a cache
@@ -309,12 +283,5 @@ class PlotActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         }
     }
 
-    override fun onBackPressed() {
-        val drawer = findViewById<DrawerLayout>(R.id.drawer_layout)
-        if (drawer.isDrawerOpen(findViewById(R.id.nav_view))) {
-            drawer.closeDrawers()
-        } else {
-            super.onBackPressed()
-        }
-    }
+
 }

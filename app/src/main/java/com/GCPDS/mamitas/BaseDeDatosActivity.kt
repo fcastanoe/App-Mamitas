@@ -15,9 +15,9 @@ import com.google.android.material.navigation.NavigationView
 import java.io.File
 import java.io.FileOutputStream
 import android.content.Context
+import com.google.android.material.appbar.MaterialToolbar
 
-class BaseDeDatosActivity : AppCompatActivity(),
-    NavigationView.OnNavigationItemSelectedListener {
+class BaseDeDatosActivity : AppCompatActivity() {
 
     private lateinit var toggle: ActionBarDrawerToggle
 
@@ -30,18 +30,15 @@ class BaseDeDatosActivity : AppCompatActivity(),
         setContentView(R.layout.activity_base_de_datos)
 
         // 1) Toolbar + Drawer
-        val toolbar = findViewById<com.google.android.material.appbar.MaterialToolbar>(R.id.toolbar)
+        val toolbar = findViewById<MaterialToolbar>(R.id.toolbar)
         setSupportActionBar(toolbar)
-        val drawer = findViewById<androidx.drawerlayout.widget.DrawerLayout>(R.id.drawer_layout)
-        val navView = findViewById<NavigationView>(R.id.nav_view)
-        toggle = ActionBarDrawerToggle(
-            this, drawer, toolbar,
-            R.string.navigation_drawer_open,
-            R.string.navigation_drawer_close
-        )
-        drawer.addDrawerListener(toggle)
-        toggle.syncState()
-        navView.setNavigationItemSelectedListener(this)
+        // Asignamos un icono de flecha (usa el que tienes en drawable, por ejemplo ic_arrow_back)
+        toolbar.setNavigationIcon(R.drawable.ic_arrow_back)
+        // Cuando se pulse la flecha, se vuelve a la actividad anterior
+        toolbar.setNavigationOnClickListener {
+            finish()
+        }
+
 
         // 2) Listar “assets/Database” y ordenar naturalmente
         val assetMgr = assets
@@ -50,6 +47,7 @@ class BaseDeDatosActivity : AppCompatActivity(),
             // extrae el número tras "Caso_" y lo convierte a Int
             name.substringAfterLast(' ').toIntOrNull() ?: Int.MAX_VALUE
         })
+
 
         // 3) RecyclerView con AssetAdapter
         val rvCases = findViewById<RecyclerView>(R.id.rvCases)
@@ -71,9 +69,8 @@ class BaseDeDatosActivity : AppCompatActivity(),
             startActivity(intent)
         }
 
-        // Botón análisis: abre la pantalla de análisis (por ejemplo AnalisisActivity)
-        findViewById<ImageButton>(R.id.btn_mas).setOnClickListener {
-            startActivity(Intent(this, MamitasAppActivity::class.java))
+        findViewById<ImageButton>(R.id.btn_help).setOnClickListener {
+            mostrarManualPDF()
         }
 
         // Botón configuración: abre SettingsActivity
@@ -82,33 +79,6 @@ class BaseDeDatosActivity : AppCompatActivity(),
         }
     }
 
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (toggle.onOptionsItemSelected(item)) return true
-        return super.onOptionsItemSelected(item)
-    }
-
-    override fun onNavigationItemSelected(item: MenuItem): Boolean {
-        when (item.itemId) {
-            R.id.nav_home      -> startActivity(Intent(this, MainActivity::class.java))
-            R.id.nav_pacientes  -> startActivity(Intent(this, FormularioActivity::class.java))
-            R.id.nav_analisis    -> startActivity(Intent(this, MamitasAppActivity::class.java))
-            R.id.nav_resultados  -> startActivity(Intent(this, ResultadosActivity::class.java))
-            R.id.nav_database-> { /* Ya estás aquí */ }
-            R.id.nav_help -> mostrarManualPDF()
-        }
-        findViewById<androidx.drawerlayout.widget.DrawerLayout>(R.id.drawer_layout)
-            .closeDrawers()
-        return true
-    }
-
-    override fun onBackPressed() {
-        val drawer = findViewById<androidx.drawerlayout.widget.DrawerLayout>(R.id.drawer_layout)
-        if (drawer.isDrawerOpen(findViewById(R.id.nav_view))) {
-            drawer.closeDrawers()
-        } else {
-            super.onBackPressed()
-        }
-    }
 
     private fun mostrarManualPDF() {
         // 1. Copiar el PDF de res/raw a cache

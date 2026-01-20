@@ -4,8 +4,10 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.Toolbar
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.appbar.MaterialToolbar
 import java.io.File
 import org.json.JSONObject
 
@@ -15,6 +17,8 @@ class FileBrowserActivity : AppCompatActivity() {
         const val EXTRA_SHOW_FILES = "extra_show_files"  // true = mostrar archivos, false = solo carpetas
     }
 
+
+
     private lateinit var rv: RecyclerView
     private lateinit var currentDir: File
     private var showFiles = false
@@ -22,6 +26,10 @@ class FileBrowserActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_file_browser)
+
+        val toolbar = findViewById<Toolbar>(R.id.toolbarBrowser)
+        toolbar.setNavigationIcon(R.drawable.ic_arrow_back)
+        toolbar.setNavigationOnClickListener { finish() }
 
         rv = findViewById(R.id.rvBrowser)
         rv.layoutManager = LinearLayoutManager(this)

@@ -15,14 +15,9 @@ import java.io.File
 import java.io.FileOutputStream
 import android.content.Context
 
-class MainActivity : AppCompatActivity(),
-    NavigationView.OnNavigationItemSelectedListener {
+class MainActivity : AppCompatActivity() {
 
-    // ViewBinding
     private lateinit var binding: ActivityMainBinding
-
-    // Toggle para el DrawerLayout ↔ hamburguesa
-    private lateinit var toggle: ActionBarDrawerToggle
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(LocaleHelper.onAttach(newBase))
@@ -32,23 +27,6 @@ class MainActivity : AppCompatActivity(),
         // Inflar el layout con ViewBinding
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
-        // Configurar la Toolbar como ActionBar
-        setSupportActionBar(binding.toolbar)
-
-        // Inicializar y sincronizar el toggle (Drawer ↔ hamburguesa)
-        toggle = ActionBarDrawerToggle(
-            this,
-            binding.drawerLayout,
-            binding.toolbar,
-            R.string.navigation_drawer_open,
-            R.string.navigation_drawer_close
-        )
-        binding.drawerLayout.addDrawerListener(toggle)
-        toggle.syncState()
-
-        // Asignar listener al NavigationView
-        binding.navView.setNavigationItemSelectedListener(this)
 
         // Listeners de los botones del layout principal
         binding.btnForm.setOnClickListener {
@@ -71,48 +49,13 @@ class MainActivity : AppCompatActivity(),
             startActivity(intent)
         }
 
-        // Botón análisis: abre la pantalla de análisis (por ejemplo AnalisisActivity)
-        findViewById<ImageButton>(R.id.btn_mas).setOnClickListener {
-            startActivity(Intent(this, MamitasAppActivity::class.java))
+        findViewById<ImageButton>(R.id.btn_help).setOnClickListener {
+            mostrarManualPDF()
         }
 
         // Botón configuración: abre SettingsActivity
         findViewById<ImageButton>(R.id.btn_ajustes).setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
-        }
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        // Permite que el toggle controle la apertura/cierre del Drawer
-        if (toggle.onOptionsItemSelected(item)) {
-            return true
-        }
-        return super.onOptionsItemSelected(item)
-    }
-
-    override fun onNavigationItemSelected(item: MenuItem): Boolean {
-        // Manejo de selección de ítems del drawer
-        when (item.itemId) {
-            R.id.nav_home-> {
-                // Si quisieras refrescar la misma Activity:
-                // recreate()
-            }
-            R.id.nav_pacientes-> startActivity(Intent(this, FormularioActivity::class.java))
-            R.id.nav_analisis   -> startActivity(Intent(this, MamitasAppActivity::class.java))
-            R.id.nav_resultados  -> startActivity(Intent(this, ResultadosActivity::class.java))
-            R.id.nav_database-> startActivity(Intent(this, BaseDeDatosActivity::class.java))
-            R.id.nav_help -> mostrarManualPDF()
-        }
-        binding.drawerLayout.closeDrawers()
-        return true
-    }
-
-    override fun onBackPressed() {
-        // Si el drawer está abierto, ciérralo en lugar de salir
-        if (binding.drawerLayout.isDrawerOpen(binding.navView)) {
-            binding.drawerLayout.closeDrawers()
-        } else {
-            super.onBackPressed()
         }
     }
 

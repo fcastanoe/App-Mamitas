@@ -15,6 +15,7 @@ import org.json.JSONObject
 import android.content.Context
 
 
+
 class ChartActivity : AppCompatActivity() {
     companion object {
         const val EXTRA_PATIENT_FOLDER = "extra_patient_folder"

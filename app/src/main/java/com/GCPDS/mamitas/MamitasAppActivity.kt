@@ -28,15 +28,14 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.util.Log
-import android.view.MenuItem
 import android.widget.ImageButton
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.core.content.FileProvider
 import com.GCPDS.mamitas.databinding.ActivityMamitasAppBinding
-import com.google.android.material.navigation.NavigationView
 import java.io.FileInputStream
 import java.nio.MappedByteBuffer
 import java.nio.channels.FileChannel
+import com.google.android.material.appbar.MaterialToolbar
 
 // 1) Convierte un Bitmap a escala de grises.
     //    Mantiene el mismo tamaño que el bitmap original.
@@ -156,8 +155,7 @@ private fun getDataColumn(
 
 
 
-class MamitasAppActivity: AppCompatActivity(),
-    NavigationView.OnNavigationItemSelectedListener {
+class MamitasAppActivity: AppCompatActivity() {
 
     private lateinit var binding: ActivityMamitasAppBinding
     private lateinit var toggle: ActionBarDrawerToggle
@@ -192,18 +190,12 @@ class MamitasAppActivity: AppCompatActivity(),
         setContentView(binding.root)
 
         // 2) Toolbar + Drawer
-        setSupportActionBar(binding.toolbar)
-        toggle = ActionBarDrawerToggle(
-            this,
-            binding.drawerLayout,
-            binding.toolbar,
-            R.string.navigation_drawer_open,
-            R.string.navigation_drawer_close
-        )
-        binding.drawerLayout.addDrawerListener(toggle)
-        toggle.syncState()
-        binding.navView.setNavigationItemSelectedListener(this)
-
+        val toolbar = findViewById<MaterialToolbar>(R.id.toolbar)
+        setSupportActionBar(toolbar)
+        toolbar.setNavigationIcon(R.drawable.ic_arrow_back)
+        toolbar.setNavigationOnClickListener {
+            finish()
+        }
 
 
         // 3) Ocultamos al inicio las vistas secundarias
@@ -259,9 +251,8 @@ class MamitasAppActivity: AppCompatActivity(),
             startActivity(intent)
         }
 
-        // Botón análisis: abre la pantalla de análisis (por ejemplo AnalisisActivity)
-        findViewById<ImageButton>(R.id.btn_mas).setOnClickListener {
-            startActivity(Intent(this, MamitasAppActivity::class.java))
+        findViewById<ImageButton>(R.id.btn_help).setOnClickListener {
+            mostrarManualPDF()
         }
 
         // Botón configuración: abre SettingsActivity
@@ -369,35 +360,6 @@ class MamitasAppActivity: AppCompatActivity(),
                 }
             }
         }.start()
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (toggle.onOptionsItemSelected(item)) return true
-        return super.onOptionsItemSelected(item)
-    }
-
-    override fun onNavigationItemSelected(item: MenuItem): Boolean {
-        when (item.itemId) {
-            R.id.nav_home      -> { // Lanzar MainActivity y cerrar la actual para evitar back-stack redundante
-                startActivity(Intent(this, MainActivity::class.java))
-                finish()
-            }
-            R.id.nav_pacientes   -> startActivity(Intent(this, FormularioActivity::class.java))
-            R.id.nav_analisis    -> { /* Ya estás aquí */ }
-            R.id.nav_resultados   -> startActivity(Intent(this, ResultadosActivity::class.java))
-            R.id.nav_database -> startActivity(Intent(this, BaseDeDatosActivity::class.java))
-            R.id.nav_help-> mostrarManualPDF()
-        }
-        binding.drawerLayout.closeDrawers()
-        return true
-    }
-
-    override fun onBackPressed() {
-        if (binding.drawerLayout.isDrawerOpen(binding.navView)) {
-            binding.drawerLayout.closeDrawers()
-        } else {
-            super.onBackPressed()
-        }
     }
 
     private fun normalizeMin(valStr: String): String {
