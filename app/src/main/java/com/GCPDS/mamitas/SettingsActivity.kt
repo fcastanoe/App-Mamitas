@@ -2,11 +2,14 @@ package com.GCPDS.mamitas
 
 import android.content.Intent
 import android.os.Bundle
+import android.preference.PreferenceManager
 import android.widget.Button
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.appbar.MaterialToolbar
+import java.io.File
+import androidx.appcompat.app.AppCompatDelegate
 
 class SettingsActivity : AppCompatActivity() {
 
@@ -63,16 +66,56 @@ class SettingsActivity : AppCompatActivity() {
                 .setMessage("¿Desea borrar todos los datos de la aplicación?")
                 .setPositiveButton("Sí") { _, _ ->
                     clearAppData()
+
                 }
                 .setNegativeButton("Cancelar", null)
+                .show()
+        }
+
+        // Botón para elegir modo claro/oscuro
+        val btnMode: Button = findViewById(R.id.btn_mode)
+        btnMode.setOnClickListener {
+            val options = arrayOf(
+                getString(R.string.light_mode),
+                getString(R.string.dark_mode)
+            )
+            AlertDialog.Builder(this)
+                .setTitle(R.string.select_theme)
+                .setItems(options) { _, index ->
+                    val isDark = index == 1
+                    val mode = if (isDark)
+                        AppCompatDelegate.MODE_NIGHT_YES
+                    else
+                        AppCompatDelegate.MODE_NIGHT_NO
+                    AppCompatDelegate.setDefaultNightMode(mode)
+                    // Guarda la preferencia con PreferenceManager
+                    val prefs = PreferenceManager.getDefaultSharedPreferences(this)
+                    prefs.edit().putBoolean("dark_mode", isDark).apply()
+                    recreate()  // recarga la actividad para aplicar el tema
+                }
                 .show()
         }
     }
 
     private fun clearAppData() {
-        // Limpia las preferencias compartidas; personalízalo según tu almacenamiento.
-        val prefs = getSharedPreferences("prefs_name", MODE_PRIVATE)
-        prefs.edit().clear().apply()
-        Toast.makeText(this, "Datos eliminados", Toast.LENGTH_SHORT).show()
+        // Usa el mismo prefs que el formulario
+        val prefs = getSharedPreferences("app_prefs", MODE_PRIVATE)
+        // Obtiene la lista de carpetas de pacientes
+        val patientsSet = prefs.getStringSet("patients", emptySet()) ?: emptySet()
+        // Borra cada carpeta física y las entradas asociadas
+        for (fname in patientsSet) {
+            File(filesDir, fname).deleteRecursively()
+            prefs.edit().remove("patient_$fname").apply()
+        }
+        // Borra el listado de pacientes del prefs
+        prefs.edit().remove("patients").apply()
+
+        Toast.makeText(this, getString(R.string.data_deleted), Toast.LENGTH_SHORT).show()
+
+        // Reinicia MainActivity para refrescar la lista
+        val intent = Intent(this, MainActivity::class.java)
+        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
+        startActivity(intent)
+        finish()
     }
 }

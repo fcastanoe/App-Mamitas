@@ -34,6 +34,13 @@
             android:text="@string/btn_clear_data"
             android:layout_marginTop="16dp" />
 
+        <Button
+            android:id="@+id/btn_mode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/btn_mode"
+            android:layout_marginTop="16dp" />
+
     </LinearLayout>
 
 </LinearLayout>
